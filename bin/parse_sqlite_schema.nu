@@ -1,7 +1,7 @@
 #!/usr/bin/env nu
 
-def main [database: path] {
-    let database = open $database
+def main [--input: path] {
+    let database = open $input
     let tables = $database
         | query db "SELECT name FROM sqlite_schema WHERE type = 'table' AND substr(name, 1, 2) != '__' AND lower(name) NOT LIKE '%sequence%' ORDER BY name"
         | each {|table|
