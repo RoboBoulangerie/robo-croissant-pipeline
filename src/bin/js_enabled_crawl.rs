@@ -115,6 +115,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     });
 
     let page = browser.new_page("about:blank").await?;
+    page.set_user_agent("RoboCroissantBot").await?;
     while let Some((url, depth)) = queue.pop_front() {
         let content: Result<PageContent, Box<dyn Error>> = async {
             tokio::time::timeout(Duration::from_secs(30), page.goto(&url)).await.map_err(|_| "timed out navigating to page")??;

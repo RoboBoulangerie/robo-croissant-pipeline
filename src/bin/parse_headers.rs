@@ -11,7 +11,7 @@ use chrono::{DateTime, NaiveDate, NaiveDateTime};
 use flate2::read::MultiGzDecoder;
 use noodles::{bam, bcf, sam, vcf};
 use polars::{io::avro::AvroReader, io::ipc::IpcReader, io::parquet::read::ParquetReader, prelude::*};
-use polars::frame::column;
+//use polars::frame::column;
 // use polars::prelude::ParquetStatistics::Column;
 use serde::Serialize;
 
